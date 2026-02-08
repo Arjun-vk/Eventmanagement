@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Inbox | Vendor Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'vendor_inbox.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+{% block nav_links %}
+  <a href="/vendor/home">Home</a>
+  <a href="/vendor/myproducts">My product</a>
+  <a href="{% url 'chat:vendor_inbox' %}" class="inbox-btn">Inbox</a>
+  <a href="{% url 'vendor:vendor_booking' %}">My Bookings</a>
+  <a href="{% url 'vendor:viewfeedback' %}">View Feedback</a>
+  <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="inbox-wrapper">
+    <div class="inbox-container animate-in">
+        <div class="inbox-header">
+            <div class="header-title">
+                <i class="bi bi-chat-dots-fill"></i>
+                <div>
+                    <h1>Messages</h1>
+                    <p>Client Inquiries</p>
+                </div>
+            </div>
+            <div class="inbox-stats">
+                <span>{{ data|length }} Active</span>
+            </div>
+        </div>
+
+        <div class="chat-list">
+            {% if data %}
+                {% for item in data %}
+                <a href="{% url 'chat:chat_room' item.room.id %}" class="chat-item stagger-{{ forloop.counter }}">
+                    <div class="chat-avatar">
+                        {{ item.room.customer.name|slice:":1"|upper }}
+                    </div>
+                    <div class="chat-details">
+                        <div class="chat-meta">
+                            <span class="customer-name">{{ item.room.customer.name }}</span>
+                            <span class="chat-time">Active</span>
+                        </div>
+                        <p class="chat-preview">Click to view messages and respond...</p>
+                    </div>
+                    
+                    <div class="chat-indicators">
+                        {% if item.unread > 0 %}
+                        <div class="unread-badge animate-pulse">
+                            {{ item.unread }}
+                        </div>
+                        {% endif %}
+                        <div class="chat-arrow">
+                            <i class="bi bi-chevron-right"></i>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            {% else %}
+                <div class="empty-inbox">
+                    <i class="bi bi-chat-left-text"></i>
+                    <h3>No chats yet</h3>
+                    <p>When customers contact you, their messages will appear here.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('pageshow', function (event) {
+        var historyTraversal = event.persisted || 
+            (typeof window.performance != 'undefined' && 
+             window.performance.navigation.type === 2);
+        if (historyTraversal) {
+            window.location.reload();
+        }
+    });
+</script>
+{% endblock %}

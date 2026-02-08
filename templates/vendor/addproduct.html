@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Add New Product | Vendor Portal{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'addproduct.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block body %}
+<div class="main-content-wrapper">
+    <div class="content-container">
+        <a href="javascript:history.back()" class="screen-back-btn animate-fade">
+            <i class="bi bi-arrow-left-circle"></i>
+            <span>Back to Inventory</span>
+        </a>
+
+        <div class="vendor-card animate-in">
+            <div class="vendor-header">
+                <h1>Marketplace</h1>
+                <h3>List New Product</h3>
+                <p>All details are mandatory to ensure your product stands out to clients.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="vendor-body">
+                {% csrf_token %}
+
+                <div class="form-group full-width stagger-1">
+                    <div class="upload-zone mandatory-field">
+                        <label class="info-label"><i class="bi bi-camera"></i> Product Showcase Image <span class="req">*</span></label>
+                        <input type="file" name="image" class="file-input-styled" id="productImage" accept="image/*" required>
+                        <div class="upload-placeholder">
+                            <i class="bi bi-cloud-upload"></i>
+                            <span>Select Product Photo</span>
+                            <small>This image is required for listing.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group stagger-2">
+                    <label class="info-label"><i class="bi bi-tag"></i> Product Name <span class="req">*</span></label>
+                    <input type="text" name="name" placeholder="e.g., Premium Sound System" class="edit-input" required>
+                </div>
+
+                <div class="form-group stagger-3">
+                    <label class="info-label"><i class="bi bi-currency-dollar"></i> Rental Rate / Price <span class="req">*</span></label>
+                    <input type="number" name="rate" placeholder="0.00" class="edit-input" step="0.01" required>
+                </div>
+
+                <div class="form-group stagger-4">
+                    <label class="info-label"><i class="bi bi-info-circle"></i> Initial Availability <span class="req">*</span></label>
+                    <select name="availability" class="edit-input" required>
+                        <option value="" disabled selected>Select Status</option>
+                        <option value="True">Instant Availability</option>
+                        <option value="False">Reserved / Post Later</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width stagger-5">
+                    <label class="info-label"><i class="bi bi-card-text"></i> Detailed Description <span class="req">*</span></label>
+                    <textarea name="description" placeholder="Describe features, dimensions, or special conditions..." class="edit-input" rows="4" required></textarea>
+                </div>
+
+                <div class="vendor-footer full-width stagger-6">
+                    <button type="submit" class="btn-post">
+                        <i class="bi bi-plus-square"></i> Publish Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

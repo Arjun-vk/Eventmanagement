@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Success - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'paymentsuccess.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="success-wrapper">
+    <div class="success-card fade-in">
+        <div class="icon-circle scale-up">
+            <i class="bi bi-check-lg"></i>
+        </div>
+
+        <h2 class="success-title">Payment <span class="gold-text">Successful</span></h2>
+        <p class="success-subtitle">Your moment is officially on our calendar!</p>
+
+        <div class="receipt-box">
+            <div class="receipt-header">
+                <span>Booking Confirmation</span>
+                <i class="bi bi-patch-check-fill"></i>
+            </div>
+            
+            <div class="receipt-row">
+                <span class="label">Service</span>
+                <span class="value">{{ booking.PRODUCT.name }}</span>
+            </div>
+            
+            <div class="receipt-row">
+                <span class="label">Event Date</span>
+                <span class="value highlight">{{ booking.event_date }}</span>
+            </div>
+
+            <div class="receipt-row">
+                <span class="label">Current Status</span>
+                <span class="status-pill">{{ booking.status }}</span>
+            </div>
+        </div>
+
+        <div class="action-stack">
+            <a href="{% url 'customer:viewbookings' %}" class="btn-primary-dark">
+                <i class="bi bi-calendar-event"></i> View My Bookings
+            </a>
+            <a href="/customer/vendor_search" class="btn-outline-gold">
+                <i class="bi bi-search"></i> Explore More Vendors
+            </a>
+        </div>
+
+        <p class="support-text">A confirmation email has been sent to your registered address.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}User Management - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'manageuser.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:adminhome' %}">Home</a>
+    <a href="/adminpanel/manageuser">Manage User</a>
+    <a href="/adminpanel/managevendor">Manage Vendor</a>
+    <a href="/adminpanel/showbookings">View Bookings</a>
+    <a href="{% url 'adminpanel:viewcomplaints' %}">View Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="page-container">
+    <div class="content-wrap">
+        <header class="admin-top-bar">
+            <div class="breadcrumb-area">
+                <nav>Admin / <span>User Management</span></nav>
+                <h2>Customer Directory</h2>
+            </div>
+            <div class="stats-mini">
+                <span class="count-tag">Total Users: <strong>{{ data|length }}</strong></span>
+            </div>
+        </header>
+
+        <div class="user-grid">
+            {% for i in data %}
+            <div class="user-profile-card">
+                <div class="card-status-dot"></div>
+                <div class="user-card-header">
+                    <div class="avatar-circle">
+                        <span>{{ i.name|slice:":1"|upper }}</span>
+                    </div>
+                    <div class="user-main-info">
+                        <h3>{{ i.name }}</h3>
+                        <p class="join-date">Joined {{ i.created_at|date:"M Y" }}</p>
+                    </div>
+                </div>
+
+                <div class="user-card-body">
+                    <div class="info-row">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>{{ i.email }}</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="bi bi-telephone-fill"></i>
+                        <span>{{ i.phone }}</span>
+                    </div>
+                </div>
+
+                <div class="user-card-footer">
+                    <a href="{% url 'adminpanel:userdelete' i.id %}" class="action-btn delete" onclick="return confirm('Permanently delete this user?')">
+                        <i class="bi bi-person-x"></i> Delete Account
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-data">
+                <i class="bi bi-people"></i>
+                <p>No customers registered yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

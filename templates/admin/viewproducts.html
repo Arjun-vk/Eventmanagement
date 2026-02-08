@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Vendor Portfolio - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'adminviewproduct.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:adminhome' %}">Home</a>
+    <a href="/adminpanel/manageuser">Manage User</a>
+    <a href="/adminpanel/managevendor">Manage Vendor</a>
+    <a href="/adminpanel/showbookings">View Bookings</a>
+    <a href="{% url 'adminpanel:viewcomplaints' %}">View Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="portfolio-container">
+    <header class="portfolio-header">
+        <a href="javascript:history.back()" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Vendors
+        </a>
+        <div class="header-content">
+            <h1>Product Portfolio</h1>
+            <p>Reviewing catalog items and service offerings for this vendor.</p>
+        </div>
+    </header>
+
+    <div class="product-masonry">
+        {% for i in data %}
+        <div class="product-card">
+            <div class="image-wrapper">
+                <img src="{{ i.image.url }}" alt="{{ i.name }}">
+                <div class="price-badge">${{ i.rate }}</div>
+            </div>
+            
+            <div class="product-info">
+                <div class="info-top">
+                    <h3>{{ i.name }}</h3>
+                    <div class="availability-indicator">
+                        {% if i.availability %}
+                            <span class="status-tag available"><i class="bi bi-check-circle-fill"></i> Available</span>
+                        {% else %}
+                            <span class="status-tag unavailable"><i class="bi bi-x-circle-fill"></i> Unavailable</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <p class="description-text">{{ i.description }}</p>
+                
+                <div class="product-footer">
+                    <span class="category-pill">Service Item</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-portfolio">
+            <i class="bi bi-box-seam"></i>
+            <p>This vendor has not listed any products yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

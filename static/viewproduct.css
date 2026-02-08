@@ -1,0 +1,208 @@
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.back-link {
+    position: absolute;
+    left: 0;
+    top: 0;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #d4af37;
+}
+
+.display-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.gold-text {
+    color: #d4af37;
+}
+
+.subtitle {
+    font-family: 'Inter', sans-serif;
+    color: #64748b;
+    letter-spacing: 1px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+.product-image-wrapper {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.1);
+}
+
+.price-tag {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #d4af37;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.product-details {
+    padding: 30px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.status-row h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: #0f172a;
+    margin: 0;
+}
+
+.status-badge {
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.unavailable {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.description {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    min-height: 50px;
+}
+
+.booking-section {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.input-group-custom {
+    margin-bottom: 15px;
+}
+
+.input-group-custom label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.input-group-custom input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group-custom input:focus {
+    border-color: #d4af37;
+}
+
+.book-now-btn {
+    width: 100%;
+    background: #0f172a;
+    color: #d4af37;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background: #d4af37;
+    color: #0f172a;
+}
+
+.disabled-btn {
+    width: 100%;
+    background: #f1f5f9;
+    color: #94a3b8;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: not-allowed;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@media (max-width: 768px) {
+    .back-link {
+        position: relative;
+        margin-bottom: 20px;
+    }
+}

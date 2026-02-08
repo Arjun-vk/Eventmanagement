@@ -1,0 +1,141 @@
+.bookings-container {
+        padding: 4rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        min-height: 80vh;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .page-header {
+        margin-bottom: 3rem;
+        text-align: left;
+        border-left: 5px solid #d4af37;
+        padding-left: 20px;
+    }
+
+    .page-header h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+
+    .custom-table-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+    .table thead {
+        background-color: #0f172a;
+        color: #d4af37;
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .table thead th {
+        padding: 20px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .table tbody tr {
+        transition: all 0.3s ease;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .table tbody tr:hover {
+        background-color: #fffdf5;
+        transform: scale(1.002);
+    }
+
+    .table tbody td {
+        padding: 20px;
+        color: #334155;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+    }
+
+    .customer-name {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .product-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #64748b;
+    }
+
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .status-pending {
+        background-color: #fef3c7;
+        color: #92400e;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 100px 20px;
+        background: white;
+        border-radius: 15px;
+        border: 2px dashed #e2e8f0;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e1;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .custom-table-card {
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+        .table thead { display: none; }
+        .table tbody tr {
+            display: block;
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 5px;
+            border: none;
+        }
+        .table tbody td::before {
+            content: attr(data-label);
+            font-weight: 700;
+            color: #94a3b8;
+        }
+    }

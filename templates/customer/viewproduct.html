@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Services - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'viewproduct.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="page-header">
+        <a href="javascript:history.back()" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Vendors
+        </a>
+        <h1 class="display-title">Exquisite <span class="gold-text">Services</span></h1>
+        <p class="subtitle">Select the perfect service for your special day</p>
+    </div>
+
+    <div class="product-grid">
+        {% for i in data %}
+        <div class="product-card fade-in">
+            <div class="product-image-wrapper">
+                <img src="{{ i.image.url }}" alt="{{ i.name }}" class="product-img">
+                <div class="price-tag">₹ {{ i.rate }}</div>
+            </div>
+            
+            <div class="product-details">
+                <div class="status-row">
+                    <h3>{{ i.name }}</h3>
+                    {% if i.availability %}
+                        <span class="status-badge available">Available</span>
+                    {% else %}
+                        <span class="status-badge unavailable">Full</span>
+                    {% endif %}
+                </div>
+                
+                <p class="description">{{ i.description }}</p>
+
+                {% if i.availability %}
+                <div class="booking-section">
+                    <form action="{% url 'booking:createbooking' i.id %}" method="POST" class="booking-form">
+                        {% csrf_token %}
+                        <div class="input-group-custom">
+                            <label><i class="bi bi-calendar-event"></i> Event Date</label>
+                            <input type="date" name="event_date" required>
+                        </div>
+                        <button type="submit" class="book-now-btn">
+                            Book Now <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="booking-section">
+                    <button class="disabled-btn" disabled>
+                        <i class="bi bi-slash-circle"></i> Currently Unavailable
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-5">
+            <p>No services currently listed by this vendor.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

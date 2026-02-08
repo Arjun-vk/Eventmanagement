@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Share Feedback - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'feedback.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="feedback-wrapper">
+    <div class="feedback-container fade-in">
+        <div class="header-nav">
+            <a href="javascript:history.back()" class="back-btn">
+                <i class="bi bi-arrow-left"></i> Cancel and Return
+            </a>
+        </div>
+
+        <div class="feedback-card-centered">
+            <div class="icon-header">
+                <i class="bi bi-chat-heart"></i>
+            </div>
+            
+            <h2 class="form-title">Your <span class="gold-text">Feedback</span></h2>
+            <p class="form-subtitle">Help us improve by sharing your experience below.</p>
+
+            <form action="" method="POST" class="styled-form">
+                {% csrf_token %}
+                
+                <div class="input-group">
+                    <label>How would you rate the service?</label>
+                    <div class="select-wrapper">
+                        <select name="rating" required>
+                            <option value="" disabled selected>Select a rating</option>
+                            <option value="5">5 Stars - Exceptional ⭐⭐⭐⭐⭐</option>
+                            <option value="4">4 Stars - Great ⭐⭐⭐⭐</option>
+                            <option value="3">3 Stars - Average ⭐⭐⭐</option>
+                            <option value="2">2 Stars - Poor ⭐⭐</option>
+                            <option value="1">1 Star - Very Poor ⭐</option>
+                        </select>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Add a Comment</label>
+                    <textarea name="comment" placeholder="Write your thoughts here..." rows="6"></textarea>
+                </div>
+
+                <button type="submit" name="submit" class="submit-btn">
+                    <span>Send Feedback</span>
+                    <i class="bi bi-arrow-right-short"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

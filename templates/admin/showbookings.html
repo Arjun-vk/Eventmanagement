@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Booking Ledger - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'showbooking.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:adminhome' %}">Home</a>
+    <a href="/adminpanel/manageuser">Manage User</a>
+    <a href="/adminpanel/managevendor">Manage Vendor</a>
+    <a href="/adminpanel/showbookings">View Bookings</a>
+    <a href="{% url 'adminpanel:viewcomplaints' %}">View Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="booking-container">
+    <header class="booking-header">
+        <div class="title-wrap">
+            <span class="system-label">Global Transaction Logs</span>
+            <h1>All Bookings</h1>
+        </div>
+        <div class="booking-summary">
+            <div class="summary-item">
+                <span class="label">Total Volume</span>
+                <span class="value">{{ data|length }}</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="ledger-list">
+        {% for i in data %}
+        <div class="booking-entry card-animation">
+            <div class="date-block">
+                <span class="month">{{ i.event_date|date:"M" }}</span>
+                <span class="day">{{ i.event_date|date:"d" }}</span>
+                <span class="year">{{ i.event_date|date:"Y" }}</span>
+            </div>
+
+            <div class="participant-info">
+                <div class="info-group">
+                    <label>Customer</label>
+                    <p class="highlight-text"><i class="bi bi-person"></i> {{ i.CUSTOMER.name }}</p>
+                </div>
+                <div class="info-group">
+                    <label>Vendor</label>
+                    <p><i class="bi bi-shop"></i> {{ i.VENDOR.company_name }}</p>
+                </div>
+            </div>
+
+            <div class="service-details">
+                <div class="info-group">
+                    <label>Booked Product</label>
+                    <p class="product-name">{{ i.PRODUCT.name }}</p>
+                </div>
+                <div class="info-group">
+                    <label>Transaction Amount</label>
+                    <p class="amount-text">${{ i.PRODUCT.rate }}</p>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <label>Payment Status</label>
+                {% if i.status == 'Paid' or i.status == 'Success' %}
+                    <span class="status-badge success">{{ i.status }}</span>
+                {% elif i.status == 'Pending' %}
+                    <span class="status-badge warning">{{ i.status }}</span>
+                {% else %}
+                    <span class="status-badge info">{{ i.status }}</span>
+                {% endif %}
+            </div>
+
+            <div class="entry-actions">
+                <button class="btn-print" onclick="window.print()"><i class="bi bi-printer"></i></button>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="bi bi-calendar-x"></i>
+            <p>No transactions found in the system.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Checkout - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'payment.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="checkout-wrapper">
+    <div class="checkout-container fade-in">
+        <div class="checkout-header">
+            <a href="javascript:history.back()" class="cancel-btn">
+                <i class="bi bi-x-circle"></i> Cancel
+            </a>
+            <h2 class="checkout-title">Secure <span class="gold-text">Checkout</span></h2>
+        </div>
+
+        <div class="order-card">
+            <div class="order-details">
+                <div class="detail-row">
+                    <span class="label">Service Selected</span>
+                    <span class="value">{{ product.name }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Event Date</span>
+                    <span class="value date-highlight"><i class="bi bi-calendar3"></i> {{ event_date }}</span>
+                </div>
+                <hr class="divider">
+                <div class="detail-row total-row">
+                    <span class="total-label">Total Amount</span>
+                    <span class="total-value">₹{{ product.rate }}</span>
+                </div>
+            </div>
+
+            <div class="trust-badges">
+                <span><i class="bi bi-shield-check"></i> SSL Secured</span>
+                <span><i class="bi bi-credit-card"></i> 256-bit Encryption</span>
+            </div>
+
+            <form action="{% url 'booking:payment_success' %}" method="POST" class="payment-form">
+                {% csrf_token %}
+                <div class="payment-info-box">
+                    <p><i class="bi bi-info-circle"></i> By clicking pay, you agree to the vendor's terms and conditions for the selected date.</p>
+                </div>
+                
+                <button type="submit" class="pay-btn">
+                    <span>Confirm & Pay Now</span>
+                    <i class="bi bi-arrow-right-short"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="back-nav">
+             <a href="javascript:history.back()">Edit Booking Details</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

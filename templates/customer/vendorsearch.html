@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Search Vendors - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'vendorsearch.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:customerhome' %}">Home</a>
+    <a href="/customer/vendor_search">Vendor Search</a>
+    <a href="{% url 'customer:viewbookings'%}">My Bookings</a>
+    <a href="{% url 'chat:user_inbox' %}" class="inbox-btn">Inbox</a>
+    <a href="{% url 'customer:viewmycomplaints' %}">My Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="search-hero">
+    <div class="container">
+        <h2 class="search-title">Find Your Perfect <span class="gold-text">Choice</span></h2>
+        <form method="get" class="search-form">
+            <div class="filter-group">
+                <i class="bi bi-filter-left"></i>
+                <select name="service" class="search-select">
+                    <option value="">All Services</option>
+                    {% for s in services %}
+                    <option value="{{ s.id }}">{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <i class="bi bi-geo-alt"></i>
+                <input type="text" name="city" placeholder="Location (City)" class="search-input" />
+            </div>
+
+            <button type="submit" class="search-btn">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="container vendor-container">
+    <div class="vendor-grid">
+        {% for v in vendors %}
+        <div class="vendor-card fade-in">
+            <div class="vendor-badge">{{ v.SERVICE.name }}</div>
+            <div class="vendor-info">
+                <h3>{{ v.company_name }}</h3>
+                <div class="info-item">
+                    <i class="bi bi-pin-map"></i>
+                    <span>{{ v.city }}</span>
+                </div>
+                <div class="info-item">
+                    <i class="bi bi-telephone"></i>
+                    <span>{{ v.phone }}</span>
+                </div>
+                
+                <div class="card-actions">
+                    <a href="{% url 'customer:view_products' v.id %}" class="view-btn">
+                        Explore Portfolio
+                    </a>
+                    <a href="{% url 'chat:start_chat' v.id %}" class="chat-icon-btn" title="Chat with Vendor">
+                        <i class="bi bi-chat-text-fill"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-results">
+            <i class="bi bi-emoji-frown"></i>
+            <p>No vendors found matching your criteria.</p>
+            <a href="/customer/vendor_search" class="reset-link">Clear Filters</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

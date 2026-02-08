@@ -1,0 +1,194 @@
+:root {
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'Montserrat', sans-serif;
+    --primary-dark: #0f172a;
+    --accent-gold: #d4af37;
+    --text-muted: #64748b;
+}
+
+.main-content-wrapper {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    font-family: var(--body-font);
+}
+
+.content-container {
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+}
+
+/* Professional Back Button Outside Box */
+.screen-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.screen-back-btn i {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.screen-back-btn:hover {
+    opacity: 1;
+    color: var(--accent-gold);
+}
+
+.screen-back-btn:hover i {
+    transform: translateX(-5px);
+}
+
+.vendor-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+/* Header Styles */
+.vendor-header {
+    background: var(--primary-dark);
+    padding: 30px;
+    color: white;
+    text-align: center;
+}
+
+.vendor-header h1 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent-gold);
+    margin: 0 0 5px 0;
+}
+
+.vendor-header h3 {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Form Layout */
+.vendor-body {
+    padding: 35px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.info-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.info-label i {
+    color: var(--accent-gold);
+}
+
+.edit-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fcfdfe;
+    font-family: var(--body-font);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+}
+
+/* Button & Footer */
+.vendor-footer {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-update {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 60px;
+    background-color: var(--primary-dark);
+    color: var(--accent-gold);
+    border: 2px solid var(--accent-gold);
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-update:hover {
+    background-color: var(--accent-gold);
+    color: var(--primary-dark);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Animations */
+.animate-in {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-fade {
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.stagger-1 { animation: slideIn 0.4s ease forwards 0.1s; opacity: 0; }
+.stagger-2 { animation: slideIn 0.4s ease forwards 0.2s; opacity: 0; }
+.stagger-3 { animation: slideIn 0.4s ease forwards 0.3s; opacity: 0; }
+.stagger-4 { animation: slideIn 0.4s ease forwards 0.4s; opacity: 0; }
+.stagger-5 { animation: slideIn 0.4s ease forwards 0.5s; opacity: 0; }
+.stagger-6 { animation: slideIn 0.4s ease forwards 0.6s; opacity: 0; }
+
+@keyframes slideIn {
+    from { transform: translateX(-15px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .vendor-body { grid-template-columns: 1fr; }
+    .screen-back-btn { margin-left: 10px; }
+}

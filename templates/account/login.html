@@ -1,0 +1,50 @@
+{% extends 'base.html' %} 
+{% load static %}
+{% block title %}Login - Happy Eve{% endblock %} 
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'login.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="main-div">
+  
+  <a href="/" class="floating-home" title="Back to Home">
+    <i class="bi bi-house"></i>
+  </a>
+
+  <div class="box">
+    <div class="log">
+      <h2>LOGIN</h2>
+      <form action="" method="POST">
+        {% csrf_token %}
+        <table class="log-table">
+          <tr>
+            <td><input type="text" placeholder="Username" class="input-1" name="username" required /></td>
+          </tr>
+          <tr>
+            <td>
+              <input type="password" placeholder="Password" class="input-1" name="password" required />
+            </td>
+          </tr>
+          <tr id="btn">
+            <td><input type="submit" value="Submit" class="input-btn" name="submit" /></td>
+          </tr>
+        </table>
+      </form>
+    </div>
+
+    <div class="regi">
+      <div class="cust-regi">
+        <h4>If you are a Customer</h4>
+        <a class="regi-btn" href="/customerregister">Register</a>
+      </div>
+
+      <div class="vend-regi">
+        <h4>If you are a Vendor</h4>
+        <a class="regi-btn" href="/vendorregistration">Register</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

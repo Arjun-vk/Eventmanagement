@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Bookings - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'viewbookings.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:customerhome' %}">Home</a>
+    <a href="/customer/vendor_search">Vendor Search</a>
+    <a href="{% url 'customer:viewbookings'%}">My Bookings</a>
+    <a href="{% url 'chat:user_inbox' %}" class="inbox-btn">Inbox</a>
+    <a href="{% url 'customer:viewmycomplaints' %}">My Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="dashboard-header fade-in">
+        <h1 class="dashboard-title">My Event <span class="gold-text">Timeline</span></h1>
+        <p class="dashboard-subtitle">Track and manage your upcoming and past bookings</p>
+    </div>
+
+    <div class="bookings-grid">
+        {% for i in data %}
+        <div class="booking-card fade-in">
+            <div class="booking-status-tag status-{{ i.status|lower }}">
+                {{ i.status }}
+            </div>
+            
+            <div class="card-body">
+                <div class="vendor-header">
+                    <i class="bi bi-shop"></i>
+                    <h3>{{ i.VENDOR.company_name }}</h3>
+                </div>
+                
+                <div class="booking-info">
+                    <div class="info-row">
+                        <span class="label">Service:</span>
+                        <span class="value">{{ i.PRODUCT.name }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Event Date:</span>
+                        <span class="value date-text"><i class="bi bi-calendar3"></i> {{ i.event_date }}</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <a href="{% url 'customer:feedback' i.id %}" class="btn-feedback">
+                        <i class="bi bi-star-fill"></i> Feedback
+                    </a>
+                    <a href="{% url 'customer:registercomplaint' i.id %}" class="btn-complaint">
+                        <i class="bi bi-exclamation-octagon"></i> Complaint
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="bi bi-calendar-x"></i>
+            <p>You haven't made any bookings yet.</p>
+            <a href="/customer/vendor_search" class="btn-gold-empty">Start Exploring</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Chat Conversation{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'chat_room.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block body %}
+<div class="chat-main-container">
+    <div class="chat-wrapper animate-in">
+        
+        <div class="chat-header">
+            <a href="javascript:history.back()" class="back-btn" title="Back">
+                <i class="bi bi-chevron-left"></i>
+            </a>
+            <div class="header-info">
+                <div class="header-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="user-meta">
+                    <h3>Chat Conversation</h3>
+                    <span class="status-indicator">Online</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <i class="bi bi-three-dots-vertical"></i>
+            </div>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            {% for msg in messages %}
+                <div class="message-row {% if msg.sender_type == current_role %}me{% else %}other{% endif %}">
+                    <div class="message-bubble stagger-{{ forloop.counter }}">
+                        <p class="text">{{ msg.message }}</p>
+                        <span class="timestamp">{{ msg.timestamp|date:"H:i" }}</span>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-chat">
+                    <i class="bi bi-chat-quote"></i>
+                    <p>No messages yet. Start the conversation!</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="chat-footer">
+            <form method="post" class="chat-form">
+                {% csrf_token %}
+                <div class="input-group">
+                    <button type="button" class="attachment-btn"><i class="bi bi-plus-lg"></i></button>
+                    <input type="text" name="message" id="messageInput" placeholder="Type a message..." autocomplete="off" required>
+                    <button type="submit" class="send-btn">
+                        <span class="btn-text">Send</span>
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const chatBody = document.getElementById("chatBody");
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    // Focus input on load for non-mobile devices to prevent keyboard jump
+    if (window.innerWidth > 768) {
+        document.getElementById("messageInput").focus();
+    }
+</script>
+{% endblock %}

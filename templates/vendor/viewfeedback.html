@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Vendor Feedback | Happy Eve{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'viewfeedback.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+  <a href="/vendor/home">Home</a>
+  <a href="/vendor/myproducts">My product</a>
+  <a href="{% url 'chat:vendor_inbox' %}" class="inbox-btn">Inbox</a>
+  <a href="{% url 'vendor:vendor_booking' %}">My Bookings</a>
+  <a href="{% url 'vendor:viewfeedback' %}">View Feedback</a>
+  <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="feedback-container">
+    <header class="feedback-header">
+        <h1>Customer <span class="highlight">Testimonials</span></h1>
+        <p>Insightful feedback to help your business grow</p>
+    </header>
+
+    <div class="feedback-grid">
+        {% for i in data %}
+        <div class="feedback-card">
+            <div class="card-top">
+                <div class="customer-info">
+                    <div class="avatar">{{ i.CUSTOMER.name|slice:":1" }}</div>
+                    <div>
+                        <h4 class="customer-name">{{ i.CUSTOMER.name }}</h4>
+                        <span class="date-stamp">{{ i.created_at|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+                <div class="rating-badge">
+                    <i class="bi bi-star-fill"></i> {{ i.rating }}
+                </div>
+            </div>
+
+            <div class="product-context">
+                <img src="{{ i.BOOKINGS.PRODUCT.image.url }}" alt="{{ i.BOOKINGS.PRODUCT.name }}">
+                <div class="product-details">
+                    <small>Product Reviewed</small>
+                    <h6>{{ i.BOOKINGS.PRODUCT.name }}</h6>
+                </div>
+            </div>
+
+            <div class="comment-section">
+                <i class="bi bi-quote"></i>
+                <p>{{ i.comment }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-feedback">
+            <i class="bi bi-chat-left-dots"></i>
+            <p>No feedback received yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

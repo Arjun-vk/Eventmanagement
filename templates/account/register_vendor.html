@@ -1,0 +1,70 @@
+{% extends 'base.html' %} 
+{% load static %} 
+{% block title %}Vendor Registration{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'register_vendor.css' %}" />
+{% endblock %} 
+
+{% block body %}
+<div class="main-content-wrapper">
+  <div class="vend-regi">
+    <div class="back-container">
+        <a href="javascript:history.back()" class="back-btn">
+            <span>&larr;</span> Back
+        </a>
+    </div>
+    
+    <h2>Vendor Registration</h2>
+
+    <form class="vend-form" method="post">
+      {% csrf_token %}
+
+      <input type="text" name="company_name" placeholder="Company Name" required />
+      <input type="text" name="owner_name" placeholder="Owner Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="phone" placeholder="Phone" required />
+      
+      <select name="service" required>
+        <option value="">Select Service</option>
+        {% for s in services %}
+        <option value="{{ s.id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+
+      <input type="text" placeholder="UserName" name="username" required />
+      <input
+        type="password"
+        placeholder="Password (min 4 characters)"
+        name="password"
+        minlength="4"
+        title="Password must be at least 4 characters long"
+        required
+      />
+
+      <textarea name="address" placeholder="Address" required></textarea>
+      <input type="text" name="city" placeholder="City" required />
+
+      <input type="hidden" name="latitude" id="latitude" />
+      <input type="hidden" name="longitude" id="longitude" />
+
+      <button type="submit">Register Vendor</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      function (position) {
+        document.getElementById("latitude").value = position.coords.latitude;
+        document.getElementById("longitude").value = position.coords.longitude;
+      },
+      function (error) {
+        alert("Location access is required for vendor registration.");
+      },
+    );
+  } else {
+    alert("Geolocation is not supported by this browser.");
+  }
+</script>
+{% endblock %}

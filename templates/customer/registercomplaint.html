@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Register Complaint - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'registercomplaint.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="complaint-wrapper">
+    <div class="complaint-container fade-in">
+        <div class="header-nav">
+            <a href="javascript:history.back()" class="back-btn">
+                <i class="bi bi-arrow-left"></i> Back to Bookings
+            </a>
+        </div>
+
+        <div class="complaint-card">
+            <div class="icon-header">
+                <i class="bi bi-shield-exclamation"></i>
+            </div>
+            
+            <h2 class="form-title">Register <span class="gold-text">Complaint</span></h2>
+            <p class="form-subtitle">We take your concerns seriously. Please describe the issue in detail.</p>
+
+            {% if message %}
+            <div class="status-alert">
+                <i class="bi bi-info-circle-fill"></i>
+                <p>Complaint already registered for this booking.</p>
+                <a href="{% url 'customer:viewbookings' %}" class="alert-link">View Status</a>
+            </div>
+            {% else %}
+            
+            <form action="" method="POST" class="styled-form">
+                {% csrf_token %}
+                
+                <div class="booking-summary-lite">
+                    <span><strong>Order:</strong> {{ data.PRODUCT.name }}</span>
+                    <span><strong>Date:</strong> {{ data.event_date }}</span>
+                </div>
+
+                <div class="input-group">
+                    <label>Description of Issue</label>
+                    <textarea name="description" placeholder="Provide as much detail as possible about what went wrong..." rows="6" required></textarea>
+                </div>
+
+                <button type="submit" name="Submit" class="submit-btn">
+                    <span>Submit Dispute</span>
+                    <i class="bi bi-file-earmark-medical"></i>
+                </button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

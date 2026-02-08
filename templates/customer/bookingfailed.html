@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Booking Conflict - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'bookingfailed.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="error-wrapper">
+    <div class="error-card fade-in">
+        <div class="icon-circle shake">
+            <i class="bi bi-calendar-x"></i>
+        </div>
+
+        <h2 class="error-title">Date <span class="accent-text">Unavailable</span></h2>
+        <p class="error-subtitle">It looks like this service has already been reserved for your selected date.</p>
+
+        <div class="info-box">
+            <div class="info-item">
+                <i class="bi bi-info-circle-fill"></i>
+                <p>To ensure premium quality, our vendors only accept one major booking per day.</p>
+            </div>
+        </div>
+
+        <div class="action-group">
+            <a href="javascript:history.back()" class="btn-retry">
+                <i class="bi bi-arrow-left"></i> Try Another Date
+            </a>
+            <a href="/customer/vendor_search" class="btn-secondary">
+                <i class="bi bi-search"></i> Explore Other Vendors
+            </a>
+        </div>
+
+        <div class="footer-help">
+            <p>Need assistance? <a href="{% url 'chat:user_inbox' %}">Contact the vendor</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

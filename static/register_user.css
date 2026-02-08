@@ -1,0 +1,129 @@
+.main-content-wrapper {
+    background-color: #d5c6ba;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+
+.user-regi {
+    width: 100%;
+    max-width: 950px;
+    height: 600px;
+    background: #ffffff;
+    display: flex;
+    border-radius: 24px;
+    box-shadow: 25px 25px 50px #b5a991, -10px -10px 30px #ffffff;
+    overflow: hidden;
+}
+
+.content {
+    width: 50%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.content h1 {
+    color: #1f2933;
+    font-weight: 300;
+    font-size: 26px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.content p {
+    color: #7b8794;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.content input:not([type="submit"]) {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-bottom: 2px solid #ebe9d6;
+    background: transparent;
+    font-size: 15px;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.content input:focus {
+    outline: none;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.content input[type="submit"] {
+    width: 100%;
+    height: 50px;
+    background-color: #1f2933;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.content input[type="submit"]:hover {
+    background-color: #D4AF37;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.image {
+    width: 50%;
+    background: url('/static/images/julia-blumberg-kFsermeH5k0-unsplash.webp') no-repeat center center/cover;
+    position: relative;
+}
+
+.image::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0.1), transparent);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #7b8794;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+    color: #1f2933;
+}
+
+.back-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.back-btn:hover svg {
+    transform: translateX(-4px);
+}
+
+@media (max-width: 850px) {
+    .user-regi { flex-direction: column; height: auto; }
+    .content, .image { width: 100%; }
+    .image { height: 250px; order: -1; }
+}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Vendor Registry - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'managevendor.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:adminhome' %}">Home</a>
+    <a href="/adminpanel/manageuser">Manage User</a>
+    <a href="/adminpanel/managevendor">Manage Vendor</a>
+    <a href="/adminpanel/showbookings">View Bookings</a>
+    <a href="{% url 'adminpanel:viewcomplaints' %}">View Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="vendor-page-wrapper">
+    <div class="vendor-header">
+        <div class="header-main">
+            <h1>Partner Network</h1>
+            <p>Review and curate the professional service providers within your ecosystem.</p>
+        </div>
+        <div class="vendor-count">
+            <span>{{ data|length }} Verified Partners</span>
+        </div>
+    </div>
+
+    <div class="vendor-list-container">
+        {% for i in data %}
+        <div class="vendor-profile-strip">
+            <div class="vendor-brand-box">
+                <div class="brand-initial">{{ i.company_name|slice:":1"|upper }}</div>
+                <div class="service-tag">{{ i.SERVICE.name }}</div>
+            </div>
+
+            <div class="vendor-details">
+                <div class="detail-group main">
+                    <h2>{{ i.company_name }}</h2>
+                    <span class="owner-label"><i class="bi bi-person-badge"></i> Owner: {{ i.company_name }}</span>
+                </div>
+                
+                <div class="detail-group contact">
+                    <p><i class="bi bi-envelope"></i> {{ i.email }}</p>
+                    <p><i class="bi bi-telephone"></i> {{ i.phone }}</p>
+                </div>
+
+                <div class="detail-group location">
+                    <p><i class="bi bi-geo-alt"></i> {{ i.city }}</p>
+                    <p class="address-text">{{ i.address }}</p>
+                </div>
+            </div>
+
+            <div class="vendor-actions">
+                <a href="{% url 'adminpanel:viewproducts' i.id %}" class="btn-action view">
+                    <i class="bi bi-box-seam"></i> Portfolio
+                </a>
+                <a href="{% url 'adminpanel:vendordelete' i.id %}" class="btn-action delete" onclick="return confirm('Terminate this vendor partnership?')">
+                    <i class="bi bi-trash3"></i>
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-directory">
+            <i class="bi bi-building-exclamation"></i>
+            <p>The vendor directory is currently empty.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

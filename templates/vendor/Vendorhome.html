@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home Page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'vendorhome.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+  <a href="/vendor/home">Home</a>
+  <a href="/vendor/myproducts">My product</a>
+  <a href="{% url 'chat:vendor_inbox' %}" class="inbox-btn">Inbox</a>
+  <a href="{% url 'vendor:vendor_booking' %}">My Bookings</a>
+  <a href="{% url 'vendor:viewfeedback' %}">View Feedback</a>
+  <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="main-content-wrapper">
+    <div class="vendor-card">
+        <div class="vendor-header">
+            <h1>Dashboard</h1>
+            <h3>{{data.company_name}}</h3>
+        </div>
+
+        <div class="vendor-body">
+            <div class="info-group">
+                <span class="info-label">Service Type</span>
+                <span class="info-value">{{data.SERVICE.name}}</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Location</span>
+                <span class="info-value">{{data.city}}</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Owner</span>
+                <span class="info-value">{{data.owner_name}}</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Contact Number</span>
+                <span class="info-value">{{data.phone}}</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Email Address</span>
+                <span class="info-value">{{data.email}}</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Business Address</span>
+                <span class="info-value">{{data.address}}</span>
+            </div>
+        </div>
+
+        <div class="vendor-footer">
+            <a href="/vendor/vendoredit/{{ data.id }}" class="btn-edit">
+                <i class="bi bi-pencil-square"></i> Edit Profile
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

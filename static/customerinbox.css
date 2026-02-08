@@ -1,0 +1,165 @@
+.inbox-wrapper {
+    min-height: 85vh;
+    background: #f8fafc;
+    padding: 60px 0;
+}
+
+.inbox-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.inbox-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.gold-text {
+    color: #d4af37;
+}
+
+.inbox-subtitle {
+    font-family: 'Inter', sans-serif;
+    color: #64748b;
+    max-width: 600px;
+    margin: 10px auto;
+}
+
+.chat-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.chat-card {
+    background: white;
+    text-decoration: none !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-radius: 20px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.chat-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    border-color: #d4af37;
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.vendor-avatar {
+    width: 60px;
+    height: 60px;
+    background: #0f172a;
+    color: #d4af37;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #d4af37;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+.chat-details h3 {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.name-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 4px;
+}
+
+.unread-badge {
+    background: #0f172a;
+    color: #d4af37;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.chat-preview {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.card-arrow {
+    color: #cbd5e1;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.chat-card:hover .card-arrow {
+    color: #d4af37;
+}
+
+.empty-inbox {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #0f172a;
+    color: #d4af37;
+    padding: 12px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: #d4af37;
+    color: #0f172a;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeInUp 0.7s ease-out forwards;
+}

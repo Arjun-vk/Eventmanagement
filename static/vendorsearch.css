@@ -1,0 +1,208 @@
+.search-hero {
+    background: #0f172a;
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 3px solid #d4af37;
+    margin-bottom: 50px;
+}
+
+.search-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.gold-text {
+    color: #d4af37;
+}
+
+.search-form {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.filter-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filter-group i {
+    position: absolute;
+    left: 15px;
+    color: #d4af37;
+}
+
+.search-select, .search-input {
+    background: white;
+    border: none;
+    padding: 12px 20px 12px 40px;
+    border-radius: 30px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    width: 220px;
+}
+
+.search-btn {
+    background: #d4af37;
+    color: #0f172a;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.vendor-container {
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    padding: 0 20px;
+}
+
+.vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.vendor-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #e2e8f0;
+}
+
+.vendor-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+}
+
+.vendor-badge {
+    background: #d4af37;
+    color: #0f172a;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.vendor-info {
+    padding: 30px;
+}
+
+.vendor-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64748b;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.info-item i {
+    color: #d4af37;
+}
+
+.card-actions {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.view-btn {
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #d4af37;
+    transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+    color: #d4af37;
+    padding-left: 5px;
+}
+
+.chat-icon-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.chat-icon-btn:hover {
+    background: #0f172a;
+    color: #d4af37;
+    transform: rotate(15deg);
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 100px 0;
+}
+
+.no-results i {
+    font-size: 4rem;
+    color: #cbd5e1;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.reset-link {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@media (max-width: 768px) {
+    .search-form {
+        border-radius: 20px;
+    }
+    .search-select, .search-input {
+        width: 100%;
+    }
+}

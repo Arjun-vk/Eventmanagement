@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Admin | Complaint Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'viewcomplaints.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:adminhome' %}">Home</a>
+    <a href="/adminpanel/manageuser">Manage User</a>
+    <a href="/adminpanel/managevendor">Manage Vendor</a>
+    <a href="/adminpanel/showbookings">View Bookings</a>
+    <a href="{% url 'adminpanel:viewcomplaints' %}">View Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<div class="admin-container">
+    <div class="page-header">
+        <div class="header-text">
+            <h1>Resolution <span class="accent">Center</span></h1>
+            <p>Monitor and resolve customer-vendor disputes</p>
+        </div>
+        <div class="stats-mini">
+            <span>Total Issues: <strong>{{ data|length }}</strong></span>
+        </div>
+    </div>
+
+    <div class="complaint-list">
+        {% for i in data %}
+        <div class="complaint-ticket status-{{ i.status|lower }}">
+            <div class="ticket-side-accent"></div>
+            
+            <div class="ticket-main">
+                <div class="ticket-header">
+                    <span class="ticket-id">#TICKET-00{{ i.id }}</span>
+                    <span class="status-pill pill-{{ i.status|lower }}">{{ i.status|upper }}</span>
+                </div>
+
+                <div class="entities-grid">
+                    <div class="entity-box">
+                        <label>Complainant</label>
+                        <p><i class="bi bi-person-fill"></i> {{ i.CUSTOMER.name }}</p>
+                    </div>
+                    <div class="entity-box">
+                        <label>Against Vendor</label>
+                        <p><i class="bi bi-shop"></i> {{ i.VENDOR.name }}</p>
+                    </div>
+                    <div class="entity-box">
+                        <label>Product/Booking</label>
+                        <p><i class="bi bi-calendar-event"></i> {{ i.BOOKING.PRODUCT.name }}</p>
+                    </div>
+                </div>
+
+                <div class="complaint-message">
+                    <label>Description of Issue</label>
+                    <p>{{ i.description }}</p>
+                </div>
+
+                <div class="ticket-footer">
+                    <div class="date-info">
+                        <i class="bi bi-clock-history"></i> Event Date: {{ i.BOOKING.event_date }}
+                    </div>
+                    
+                    <form method="post" action="{% url 'adminpanel:update_complaint_status' i.id %}" class="status-form">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <select name="status" class="form-select-sm">
+                                <option value="pending" {% if i.status == 'pending' %}selected{% endif %}>Pending</option>
+                                <option value="in_progress" {% if i.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                <option value="resolved" {% if i.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                                <option value="rejected" {% if i.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                            </select>
+                            <button type="submit" class="btn-update">Update</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="bi bi-shield-check"></i>
+            <p>All clear! No active complaints found.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

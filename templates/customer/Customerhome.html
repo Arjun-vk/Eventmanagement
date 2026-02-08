@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home - Happy Eve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'customerhome.css' %}">
+{% endblock %}
+
+{% block nav_links %}
+    <a href="{% url 'accounts:customerhome' %}">Home</a>
+    <a href="/customer/vendor_search">Vendor Search</a>
+    <a href="{% url 'customer:viewbookings'%}">My Bookings</a>
+    <a href="{% url 'chat:user_inbox' %}" class="inbox-btn">Inbox</a>
+    <a href="{% url 'customer:viewmycomplaints' %}">My Complaints</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block body %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="fade-in">Crafting Your <span class="gold-text">Perfect</span> Moment</h1>
+        <p class="fade-in-delayed">Discover top-tier vendors and manage your dream events all in one place.</p>
+        <div class="hero-btns fade-in-delayed">
+            <a href="/customer/vendor_search" class="btn-gold">Explore Vendors</a>
+            <a href="{% url 'customer:viewbookings'%}" class="btn-outline">View My Bookings</a>
+        </div>
+    </div>
+</section>
+
+<section class="features-container">
+    <div class="section-header">
+        <h2>Our Services</h2>
+        <div class="underline"></div>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <i class="bi bi-search"></i>
+            <h3>Smart Search</h3>
+            <p>Find the best photographers, venues, and caterers tailored to your budget.</p>
+        </div>
+        <div class="feature-card">
+            <i class="bi bi-calendar-check"></i>
+            <h3>Easy Booking</h3>
+            <p>Seamlessly book and manage your event timeline with a few clicks.</p>
+        </div>
+        <div class="feature-card">
+            <i class="bi bi-chat-dots"></i>
+            <h3>Real-time Chat</h3>
+            <p>Communicate directly with vendors to finalize every tiny detail.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
